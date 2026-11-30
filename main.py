@@ -55,7 +55,7 @@
 # y = 1
 # z = 3
 
-# print(round(PI)) redondea el numero hacia arriba o hacia abajo 
+# print(round(PI)) redondea el numero hacia arriba o hacia abajo
 # print(math.ceil(PI)) redondea el numero hacia arriba
 # print(math.floor(PI)) redondea el numero hacia abajo
 # print(abs(PI)) returna el valor absoluto del numero
@@ -244,7 +244,7 @@
 # saludo("Daniel")
 
 # **Return
-# nuestras funciones pueden retornar un valor dependiendo de lo que estamos esperando   
+# nuestras funciones pueden retornar un valor dependiendo de lo que estamos esperando
 
 # def multiplicar(a,b):
 #     return a*b
@@ -554,4 +554,192 @@
 # while play_game():
 # 	new_game()
 # print('GAME OVER')
+
+# **OOP o POO
+# un objeto es una instancia de una clase, creamos representaciones de objetos del mundo real esto se hace a traves de asignar atributo que son sus caracteristicas y lo que puede hacer que se conoce como metodos.
+# para crear una clase utilizamos la palabra clave class
+
+# from Automovil import Automovil
+#
+# auto_1 = Automovil('Chevy', 'Corvette', 2023, 'azul')
+# auto_2 = Automovil('Ford', 'Mustang', 2022, 'rojo')
+#
+# print(auto_1.modelo)
+# print(auto_1.marca)
+# print(auto_1.ano)
+# print(auto_1.color)
+#
+# print(auto_2.modelo)
+# print(auto_2.marca)
+# print(auto_2.ano)
+# print(auto_2.color)
+#
+# auto_1.encendido()
+# auto_2.encendido()
+
+# **Herencia
+
+# las clases pueden heredar atributos o metodos de una clase padre.
+
+# import  Animal
+#
+# conejo = Animal.Conejo()
+#
+# print(conejo.vivo)
+# print(conejo.dormir())
+
+# **Anulacion de Metodos
+
+# Capacidad de un lenguaje de programacion proporcione un implementacion especifica sobre uno de los metodos que hereda de sus padres.
+
+# class Animal:
+# 	def comer(self):
+# 		print('Este animal esta comiendo!')
+#
+# class Conejo(Animal):
+# 	def comer(self):
+# 		print('Este conejo esta comiendo una zanahoria!')
+#
+# conejo = Conejo()
+#
+# conejo.comer()
+
+# **Herencia de multinivel
+
+# se da cuando una herencia se pasa en varias generaciones, pasando sus atributos y metodos de todas las clases que por extencion surjan de esta.
+
+# class Organismo:
+# 	vivo = True
+#
+# class Animal(Organismo):
+# 	def comer(self):
+# 		print('Este animal esta comiendo')
+#
+# class Perro(Animal):
+# 	def ladrar(self):
+# 		print('Este perro esta ladrando')
+#
+# perro = Perro()
+#
+# print(perro.vivo)
+# perro.comer()
+# perro.ladrar()
+
+# **Herencia Multiple
+
+# es cuando una clase hereda de dos o mas clases.
+
+# class Presa:
+# 	def Huir(self):
+# 		print('este animal esta huyendo')
+#
+# class Depredador:
+# 	def Cazar(self):
+# 		print('Este anima esta cazando')
+#
+# class Conejo(Presa):
+# 	pass
+#
+# class Halcon(Depredador):
+# 	pass
+#
+# class Pez(Presa, Halcon):
+# 	pass
+#
+# conejo = Conejo()
+# halcon = Halcon()
+# pez = Pez()
+#
+# conejo.Huir()
+# halcon.Cazar()
+# pez.Huir()
+# pez.Cazar()
+
+# **Encadenamiento de metodos
+
+# se utiliza para llevar varios metodos secuencial mente, actuando sobre el objeto.
+
+# class Coche:
+# 	def encender(self):
+# 		print('Haz encendido el coche')
+# 		return self
+#
+# 	def conducir(self):
+# 		print('estas conduciendo el coche')
+# 		return self
+#
+# 	def frenar(self):
+# 		print('estas frenando el coche')
+# 		return self
+#
+# 	def apagar(self):
+# 		print('estas apagando el coche')
+# 		return self
+#
+# coche = Coche()
+#
+# coche.encender()\
+# 	.conducir()\
+# 	.frenar().\
+# 	conducir().\
+# 	frenar().\
+# 	apagar()
+
+#**Funcion super
+
+# la funcion super se utiliza para acceder a los metodos de la clase padre.
+
+# class Rectangulo:
+# 	def __init__(self,alto,ancho):
+# 		self.alto = alto
+# 		self.ancho = ancho
+#
+# class Cuadrado(Rectangulo):
+# 	def __init__(self,alto,ancho):
+# 		super().__init__(alto,ancho)
+#
+# 	def area(self):
+# 		return self.alto * self.ancho
+#
+# class Cubo(Rectangulo):
+# 	def __init__(self,alto,ancho,largo):
+# 		super().__init__(alto,ancho)
+# 		self.largo = largo
+#
+# 	def volumen(self):
+# 		return self.alto * self.largo * self.ancho
+#
+# cuadrado = Cuadrado(3, 3)
+# cubo = Cubo(3, 3, 3)
+#
+# print(cuadrado.area())
+# print(cubo.volumen())
+
+#**Clases abstractas
+
+# evitan que el usuario crea un objeto de esa clase, se trata mas de una plantilla.
+
+#**Pasar Objetos como argumentos
+
+# class Coche:
+# 	color = None
+#
+# def cambiar_color(coche, color):
+# 	coche.color = color
+#
+# coche1 = Coche()
+# coche2 = Coche()
+# coche3 = Coche()
+#
+# print(coche1.color)
+# print(coche2.color)
+# print(coche3.color)
+#
+# cambiar_color(coche1, 'azul')
+# cambiar_color(coche2, 'verde')
+# cambiar_color(coche3, 'negro')
+#
+# print(coche1.color)
+# print(coche2.color)
+# print(coche3.color)
 
