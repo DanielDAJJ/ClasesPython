@@ -518,6 +518,133 @@ despedida()
 
 La instrucción `help('modules')` muestra los módulos disponibles en la instalación de Python.
 
+## 28. Juegos de práctica
+
+`main.py` incluye prácticas que combinan los conceptos anteriores: piedra, papel o tijera, y un juego de preguntas con opciones, validación de respuestas y cálculo de puntaje. Ambos ejemplos usan ciclos, condicionales, funciones y colecciones; piedra, papel o tijera también usa `random`.
+
+El ejemplo del cuestionario separa la lógica en funciones para iniciar una partida, comprobar respuestas, mostrar resultados y preguntar si se desea jugar otra vez.
+
+## 29. Programación orientada a objetos
+
+La programación orientada a objetos (POO) organiza el código en clases y objetos. Una clase define atributos (datos) y métodos (comportamientos); cada objeto es una instancia de esa clase.
+
+```python
+class Automovil:
+    def __init__(self, marca, modelo, ano, color):
+        self.marca = marca
+        self.modelo = modelo
+        self.ano = ano
+        self.color = color
+
+    def encendido(self):
+        print('El automovil esta encendido')
+
+auto = Automovil('Chevy', 'Corvette', 2023, 'azul')
+print(auto.modelo)
+auto.encendido()
+```
+
+### Herencia y reutilización
+
+La herencia permite que una clase hija reutilice atributos y métodos de una clase padre. Puede ser multinivel (una clase hereda de otra que también hereda) o múltiple (una clase hereda de más de una clase).
+
+Una clase hija puede sobrescribir un método heredado para cambiar su comportamiento. `super()` permite llamar a métodos de la clase padre, por ejemplo, para inicializar atributos compartidos:
+
+```python
+class Rectangulo:
+    def __init__(self, alto, ancho):
+        self.alto = alto
+        self.ancho = ancho
+
+class Cuadrado(Rectangulo):
+    def area(self):
+        return self.alto * self.ancho
+
+cuadrado = Cuadrado(3, 3)
+print(cuadrado.area())
+```
+
+Una clase abstracta funciona como plantilla y evita crear instancias directamente de ella. El ejemplo de `main.py` introduce el concepto; para implementarlo se puede usar `ABC` y `abstractmethod` del módulo `abc`.
+
+### Pasar objetos, duck typing y encadenamiento
+
+Los objetos pueden pasarse como argumentos a funciones para consultar o modificar sus atributos. Con duck typing, el código puede trabajar con objetos de distintas clases siempre que ofrezcan los métodos o atributos que necesita.
+
+El encadenamiento de métodos permite llamar varios métodos seguidos sobre el mismo objeto cuando cada método devuelve `self`.
+
+## 30. Funciones como valores
+
+En Python, una función se puede asignar a una variable, pasar como argumento o devolver desde otra función. Una función de orden superior acepta una función como argumento o devuelve una función.
+
+```python
+def hablar_alto(texto):
+    return texto.upper()
+
+def saludar(funcion):
+    print(funcion('Hola'))
+
+saludar(hablar_alto)
+```
+
+Una función interna también puede devolverse para crear una función especializada:
+
+```python
+def divisor(divisor):
+    def dividir(dividendo):
+        return dividendo / divisor
+    return dividir
+
+dividir_por_dos = divisor(2)
+print(dividir_por_dos(10))
+```
+
+### Funciones lambda
+
+`lambda` crea funciones pequeñas y anónimas, útiles cuando se necesitan por poco tiempo, por ejemplo, como criterio de ordenamiento o transformación.
+
+```python
+doble = lambda numero: numero * 2
+print(doble(5))
+```
+
+## 31. Operador morsa `:=`
+
+El operador morsa asigna un valor a una variable como parte de una expresión. Puede servir para guardar una entrada y comprobarla en la misma condición:
+
+```python
+comidas = []
+
+while (comida := input('Que comida te gusta? ').lower()) != 'salir':
+    comidas.append(comida)
+    print(comidas)
+```
+
+## 32. Ordenar iterables
+
+Las listas se pueden ordenar con `.sort()`, que modifica la lista original. `sorted()` devuelve una nueva lista y también funciona con otros iterables, como tuplas. Ambos aceptan `reverse=True` y una función `key` para definir el criterio.
+
+```python
+estudiantes = [('Juan', 'F', 60), ('Alex', 'A', 24), ('Jorge', 'D', 33)]
+por_edad = sorted(estudiantes, key=lambda estudiante: estudiante[2])
+print(por_edad)
+```
+
+## 33. `map()` y `filter()`
+
+`map()` aplica una función a cada elemento de un iterable. `filter()` conserva los elementos para los que la función devuelve `True`. En Python 3, ambos producen iteradores; `list()` permite obtener los resultados como lista.
+
+```python
+precios = [('Camisa', 20.00), ('Pantalones', 25.00)]
+convertir_a_euros = lambda producto: (producto[0], producto[1] * 0.96)
+precios_en_euros = list(map(convertir_a_euros, precios))
+```
+
+```python
+amigos = [('Juan', 22), ('Maria', 19), ('Laura', 17)]
+mayores_de_edad = list(filter(lambda amigo: amigo[1] >= 18, amigos))
+print(mayores_de_edad)
+```
+
 ## Conclusión
 
-Este archivo funciona como una guía introductoria a Python, desde variables, strings y estructuras de datos hasta funciones, excepciones, archivos y módulos. Los ejemplos de `main.py` están comentados y sirven como referencia para practicar cada concepto.
+Este archivo funciona como una guía introductoria a Python, desde variables y estructuras de datos hasta funciones, archivos, módulos, juegos de práctica, programación orientada a objetos y herramientas funcionales. La mayoría de los ejemplos de `main.py` están comentados y sirven como referencia para practicar cada concepto.
