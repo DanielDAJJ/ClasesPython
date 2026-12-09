@@ -743,3 +743,184 @@
 # print(coche2.color)
 # print(coche3.color)
 
+# **Duck typing
+# no importa la clase real de un objeto siempre y cuando tenga los metodos y atributos necesarios.
+
+# class Pato:
+# 	def caminar(self):
+# 		print('Este pato esta caminando')
+#
+# 	def hablar(self):
+# 		print('Este pato esta haciendo cuac')
+#
+# class Gallina:
+# 	def caminar(self):
+# 		print('Esta Gallina esta caminando')
+#
+# 	def hablar(self):
+# 		print('Esta Gallina esta cacareando')
+#
+# class Persona:
+# 	def atrapar(self, pato):
+# 		pato.hablar()
+# 		pato.caminar()
+# 		print('Lo atrapaste')
+#
+# pato = Pato()
+# gallina = Gallina()
+# persona = Persona()
+#
+# persona.atrapar(pato)
+# persona.atrapar(gallina)
+
+#**Operador morsa o walrus :=
+# asigna valores a variables como parte de una expresion mas grande
+
+# feliz = True
+# print(feliz)
+
+# print(feliz := True)
+
+# comidas = []
+#
+# while True:
+# 	comida = input('Que comida te gusta?')
+# 	if comida == 'salir' or comida == 'Salir' or comida == 'quit' or comida == 'Quit':
+# 		break
+# 	comidas.append(comida)
+# 	print(comidas)
+
+# while (comida := input('Que comida te gusta?').lower()) != 'salir':
+# 	comidas.append(comida)
+# 	print(comidas)
+
+#**Asignar funciones a variables
+
+# tenemos que tener en cuenta que vamos a asignar una direccion de memoria.
+
+# def hola():
+# 	print("hola")
+# h = hola
+# h()
+
+#**funciones de orden superior
+
+# son funciones que hacen una de dos cosas: aceptan una funcion como argumento o retornan un funcion como resultado
+
+# def hablarAlto(texto):
+# 	return texto.upper()
+#
+# def hablarBajo(texto):
+# 	return texto.lower()
+#
+# def hola(func):
+# 	texto = func('Hola')
+# 	print(texto)
+#
+# hola(hablarAlto)
+# hola(hablarBajo)
+#
+# def divisor(a):
+# 	def dividendo(b):
+# 		return b/a
+# 	return dividendo
+#
+# divide = divisor(2)
+#
+# print(divide(10))
+
+#**Funciones lambda
+# se utiliza cuando vas usar un funcion por un corto periodo de tiempo para luego desecharla acepta cualquier cantidad de argumentos
+#** sintaxis
+#  lambda parametro: expresion
+
+# def doble(x):
+# 	return x*2
+#
+# print(doble(5))
+
+# doble = lambda x: x*2
+# multiplicar = lambda x, y: x*y
+# suma = lambda x, y, z: x+y+z
+# nombre_completo = lambda nombre, apellido: f'{nombre} {apellido}'
+# check_edad = lambda edad: True if edad >= 18 else False
+#
+# print(doble(5))
+# print(multiplicar(5, 6))
+# print(suma(5, 6, 7))
+# print(nombre_completo('Gabriel', 'Casanare'))
+# print(check_edad(18))
+
+#**Como ordenar iterables en Python
+# para hacer esto utilizaremos la funcion con el objeto o dato que necesitamo ordenar. pero en el caso de las tuplas debemos usar el metodo sorted()
+
+# estudiantes = ['Juan', 'Alex', 'Jorge', 'Lucy', 'Pedro']
+# estudiantes2 = ('Juan', 'Alex', 'Jorge', 'Lucy', 'Pedro')
+
+# estudiantes3 = sorted(estudiantes2)
+# estudiantes4 = sorted(estudiantes2, reverse=True)
+# estudiantes.sort()
+# estudiantes.sort(reverse=True)
+
+# for i in estudiantes:
+# 	print(i)
+
+# for i in estudiantes4:
+# 	print(i)
+
+# estudiantes = (
+# 	('Juan', 'F', 60),
+# 	('Alex', 'A', 24),
+# 	('Jorge', 'D', 33),
+# 	('Lucia', 'B', 19),
+# 	('Pedro', 'C', 43)
+# )
+#
+# calificacion = lambda tupla: tupla[1]
+# edad = lambda tupla: tupla[2]
+#
+# #estudiantes.sort(key=edad)
+#
+# estudiantes2 = sorted(estudiantes, key=edad)
+#
+# for i in estudiantes2:
+# 	print(i)
+
+#** Map
+
+#  Se utiliza para aplicar una funcion a un iterable, retornando una lista con los datos alterados, para estos vamos a pasar a la funcion map dos argumentos map(iterable, funcion)
+
+# tienda = [
+# 	('Camisa', 20.00),
+# 	('Pantalones', 25.00),
+# 	('Chaqueta', 50.00),
+# 	('Medias', 10.00)
+# ]
+#
+# fun_euro = lambda datos: (datos[0], datos[1]*0.96)
+#
+# tienda2 = list(map(fun_euro, tienda))
+# print(type(tienda2))
+#
+# for i in tienda2:
+# 	print(i)
+
+#** Filter
+
+# Crea una coleccion de elementos a partir de un iterable para los cuales una funcion devuelve verdadero
+
+amigos = [
+	('Juan', 22),
+	('Maria', 19),
+	('Pedro', 25),
+	('Laura', 17),
+	('Carlos', 20),
+	('Sofia', 16),
+]
+
+edad = lambda dato: dato[1] >= 18
+
+amigos_de_bebida = list(filter(edad, amigos))
+
+for i in amigos_de_bebida:
+	print(i)
