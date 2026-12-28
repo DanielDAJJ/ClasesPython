@@ -645,6 +645,110 @@ mayores_de_edad = list(filter(lambda amigo: amigo[1] >= 18, amigos))
 print(mayores_de_edad)
 ```
 
+## 34. `functools.reduce()`
+
+`reduce()` aplica una función acumuladora a los elementos de un iterable y devuelve un solo resultado. Se importa desde `functools`.
+
+```python
+from functools import reduce
+
+letras = ['H', 'O', 'L', 'A']
+palabra = reduce(lambda acumulado, letra: acumulado + letra, letras)
+print(palabra)
+
+numeros = [5, 4, 3, 2, 1]
+factorial = reduce(lambda acumulado, numero: acumulado * numero, numeros)
+print(factorial)
+```
+
+## 35. Comprensiones de listas
+
+Una comprensión permite crear una lista a partir de un iterable de forma compacta, con una expresión y, opcionalmente, una condición.
+
+```python
+cuadrados = [numero * numero for numero in range(1, 11)]
+aprobados = [nota for nota in [100, 90, 80, 70, 60, 50] if nota >= 60]
+print(cuadrados)
+print(aprobados)
+```
+
+## 36. Comprensiones de diccionarios
+
+Las comprensiones de diccionarios crean pares clave-valor a partir de otro iterable. También pueden incluir condiciones o una expresión condicional.
+
+```python
+temperaturas_f = {'New York': 32, 'Boston': 75, 'Chicago': 50}
+temperaturas_c = {
+    ciudad: round((fahrenheit - 32) * 5 / 9)
+    for ciudad, fahrenheit in temperaturas_f.items()
+}
+print(temperaturas_c)
+```
+
+## 37. `zip()`
+
+`zip()` combina elementos de dos o más iterables por posición y produce pares o tuplas. La iteración termina cuando se agota el iterable más corto.
+
+```python
+nombres = ['Alex', 'Smith', 'Hermano']
+contrasenas = ('123', 'abc', 'contra')
+
+for usuario in zip(nombres, contrasenas):
+    print(usuario)
+```
+
+## 38. El punto de entrada `if __name__ == '__main__'`
+
+La variable especial `__name__` vale `'__main__'` cuando el archivo se ejecuta directamente. Esta condición permite ejecutar código como programa principal sin ejecutarlo automáticamente cuando el archivo se importa como módulo.
+
+```python
+def main():
+    print('Programa ejecutado directamente')
+
+if __name__ == '__main__':
+    main()
+```
+
+## 39. Módulo `time`
+
+El módulo `time` permite consultar el tiempo actual, convertirlo a una estructura de fecha y hora y mostrarlo con un formato específico.
+
+```python
+import time
+
+ahora = time.localtime()
+print(time.strftime('%d %B %Y %H:%M:%S', ahora))
+```
+
+`time.perf_counter()` también sirve para medir cuánto tarda una operación:
+
+```python
+inicio = time.perf_counter()
+# Ejecutar aquí la operación que se desea medir
+duracion = time.perf_counter() - inicio
+print(duracion)
+```
+
+## 40. Hilos con `threading`
+
+El módulo `threading` permite ejecutar funciones en hilos distintos. `start()` inicia el hilo y `join()` espera a que termine. En el ejemplo de `main.py`, varias tareas con pausas se inician concurrentemente y se mide el tiempo total.
+
+```python
+import threading
+import time
+
+def tarea(nombre, segundos):
+    print(f'Iniciando {nombre}')
+    time.sleep(segundos)
+    print(f'Finalizando {nombre}')
+
+hilo = threading.Thread(target=tarea, args=('estudiar', 2))
+hilo.start()
+hilo.join()
+```
+
+Un hilo demonio (`daemon=True`) se ejecuta en segundo plano y no mantiene vivo el proceso por sí solo. Es apropiado para tareas auxiliares que pueden detenerse cuando termina el programa; para trabajo que debe finalizarse de manera controlada, espera al hilo con `join()`.
+
 ## Conclusión
 
-Este archivo funciona como una guía introductoria a Python, desde variables y estructuras de datos hasta funciones, archivos, módulos, juegos de práctica, programación orientada a objetos y herramientas funcionales. La mayoría de los ejemplos de `main.py` están comentados y sirven como referencia para practicar cada concepto.
+Este archivo funciona como una guía introductoria a Python, desde variables y estructuras de datos hasta funciones, archivos, módulos, juegos de práctica, programación orientada a objetos, herramientas funcionales, comprensiones, manejo del tiempo e hilos. La mayoría de los ejemplos de `main.py` están comentados y sirven como referencia para practicar cada concepto.
