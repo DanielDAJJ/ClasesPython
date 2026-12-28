@@ -909,18 +909,206 @@
 
 # Crea una coleccion de elementos a partir de un iterable para los cuales una funcion devuelve verdadero
 
-amigos = [
-	('Juan', 22),
-	('Maria', 19),
-	('Pedro', 25),
-	('Laura', 17),
-	('Carlos', 20),
-	('Sofia', 16),
-]
+# amigos = [
+# 	('Juan', 22),
+# 	('Maria', 19),
+# 	('Pedro', 25),
+# 	('Laura', 17),
+# 	('Carlos', 20),
+# 	('Sofia', 16),
+# ]
+#
+# edad = lambda dato: dato[1] >= 18
+#
+# amigos_de_bebida = list(filter(edad, amigos))
+#
+# for i in amigos_de_bebida:
+# 	print(i)
 
-edad = lambda dato: dato[1] >= 18
+#** Reduce
 
-amigos_de_bebida = list(filter(edad, amigos))
+# aplica una funcion de tu eleccion a un iterable y lo reduce a un unico valor acumulativo
 
-for i in amigos_de_bebida:
-	print(i)
+# import functools
+#
+# letras = ['H', 'O', 'L', 'A']
+#
+# palabra = functools.reduce(lambda x, y: x+y, letras)
+# print(palabra)
+
+# factorial = [5, 4, 3, 2, 1]
+
+# resultado = functools.reduce(lambda x, y: x*y, factorial)
+# print(resultado)
+
+#** Compresiones de listas
+
+# Una forma de crear una nueva lista con menos sintaxis o evitar el uso de funciones lambda
+
+# cuadrado = []
+#
+# for i in range(1, 11):
+# 	cuadrado.append(i*i)
+#
+# print(cuadrado)
+
+# cuadrado = [i*i for i in range(1, 11)]
+# print(cuadrado)
+#
+# estudiantes = [100, 90, 80, 70, 60, 50, 40, 30, 0]
+#
+# estudiantes_aprobados = [i for i in estudiantes if i >= 60]
+# print(estudiantes_aprobados)
+
+#** Comprension de diccionario
+
+# diccionario = {key: expresion for (key, value) in iterable}
+# diccionario = {key: expresion for (key, value) in iterable if condicion}
+# diccionario = {key: expresion for (if/else) in iterable}
+# diccionario = {key: fUNCTION for (key, value) in iterable}
+
+# ciudades_en_F = {
+# 	'New york': 32,
+# 	'Boston': 75,
+# 	'Los Angeles': 100,
+# 	'Chicago': 50
+# }
+#
+# ciudades_en_C = {
+# 	key: round((value-32)*(5/9)) for (key,value) in ciudades_en_F.items()
+# }
+#
+# print(ciudades_en_C)
+
+# clima = {
+# 	'New York': 'nieve',
+# 	'Boston': 'soleado',
+# 	'Los Angeles': 'soleado',
+# 	'Chicago': 'nublado'
+# }
+# clima_soleado = {
+# 	key: value for (key, value) in clima.items() if value == 'soleado'
+# }
+# print(clima_soleado)
+
+# def check_temp(value):
+# 	if value >= 70:
+# 		return "Calor"
+# 	elif 60 >= value >= 40:
+# 		return "Normal"
+# 	else:
+# 		return "Frio"
+
+# clima = {
+#  	'New york': 32,
+#  	'Boston': 75,
+#  	'Los Angeles': 100,
+#  	'Chicago': 50
+# }
+
+# clima2 = {key: ('Calor' if value >= 40 else 'Frio') for (key, value) in clima.items()}
+# clima2 = {key: check_temp(value) for (key, value) in clima.items()}
+
+# print(clima2)
+
+#** Funcion ZIP
+# agregara elementos de dos o mas iterables, creando un elemento de tipo zip
+
+# nombre_usuario = ['Alex', 'Smith', 'Hermano']
+# contrasena = ('123', 'abc', 'contra')
+#
+# usuarios = zip(nombre_usuario, contrasena)
+#
+# for i in usuarios:
+# 	print(i)
+
+#** if __name__ == '__main__'
+# el codigo que tenga esta declarion puede tomarse como un programa independiente o si se esta importando como un modulo
+#para __name__ se importara como main, 
+
+#**Modulo time
+# hoy veremos la como utilizar las funciones de tiempo en nuestros programas de python
+
+# import time
+
+# print(time.ctime(0))
+# print(time.time())
+# print(time.ctime(time.time()))
+
+# tiempo_actual = time.localtime()
+# print(tiempo_actual)
+
+# tiempo = time.strftime("%d %B %y %H:%M:%S", tiempo_actual)
+
+# print(tiempo)
+
+#**Modulo threading
+# esta es la respuesta para poder ejecutar tareas concurrentes, un hilo es un flujo de ejecucion, cada hilo puede llevar su proceso independientemente.
+
+# import threading
+# import time
+
+# print(threading.active_count())
+# print(threading.enumerate())
+
+# def desayunar():
+# 	print("Iniciando Desayunar...")
+# 	time.sleep(3)
+# 	print("Finalizando...")
+#
+# def tomar_cafe():
+# 	print("Iniciando tomar cafe...")
+# 	time.sleep(4)
+# 	print("Finalizando...")
+#
+# def estudiar():
+# 	print("Iniciando estudiar...")
+# 	time.sleep(5)
+# 	print("Finalizando...")
+#
+# inicio = time.perf_counter()
+#
+# x = threading.Thread(target=desayunar, args=())
+# x.start()
+#
+# y = threading.Thread(target=tomar_cafe, args=())
+# y.start()
+#
+# z = threading.Thread(target=estudiar, args=())
+# z.start()
+#
+# x.join()
+# y.join()
+# z.join()
+
+# desayunar()
+# tomar_cafe()
+# estudiar()
+
+# fin = time.perf_counter()
+#
+# tiempo = fin-inicio
+#
+# print(tiempo)
+
+#** Hilos demonios
+# son hilos que se ejecutan en segundo plano y no son importante para su programa, estos permaneceran vivos hasta que termine su tarea.
+
+# import threading
+# import time
+#
+# def tiempo():
+# 	print()
+# 	print()
+# 	contador = 0
+# 	while True:
+# 		time.sleep(1)
+# 		contador += 1
+# 		print(f'{contador} segundos')
+#
+# x = threading.Thread(target=tiempo, daemon=True)
+# x.start()
+#
+# entrada = input('desea Salir?')
+
+#**
