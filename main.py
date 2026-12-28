@@ -1111,4 +1111,61 @@
 #
 # entrada = input('desea Salir?')
 
-#**
+#**Multiprocesamiento
+
+# la accion de ejecutar tareas en paralelo en diferentes nucleos de la cpu, diferente a los hilos,  ya que en los hilos solo se ejecutan de uno a la vez no en paralelo.
+
+import multiprocessing
+from multiprocessing import Process, cpu_count
+import time
+
+# si trabajas en windows es probable agregar el if __name__ == '__main__': ya que cuando ejecutemos un programa tenemos un proceso principal en ejecucion y de este derivaran los demas procesos.
+
+# def contador(num):
+# 	cont = 0
+# 	while cont < num:
+# 		cont += 1
+#
+# def main():
+# 	iniciar = time.perf_counter()
+#
+# 	a = Process(target=contador, args=(250000000,))
+# 	b = Process(target=contador, args=(250000000,))
+# 	c = Process(target=contador, args=(250000000,))
+# 	d = Process(target=contador, args=(250000000,))
+#
+# 	a.start()
+# 	b.start()
+# 	c.start()
+# 	d.start()
+#
+# 	a.join()
+# 	b.join()
+# 	c.join()
+# 	d.join()
+#
+# 	fin = time.perf_counter()
+# 	tiempo = fin-iniciar
+#
+# 	print(f'Finalizo: {tiempo} segundos')
+# 	print(cpu_count())
+#
+# if __name__ == "__main__":
+# 	main()
+
+#** Interfaz de usuario
+
+# para esto estaremos usando tkinder que es un modulo para construir interfaces, antes de eso establezcamos la diferencia entre ventanas y widgets, los widgetsz son elementos de interfaz grafica, y las ventanas son contenedores que nos van a ayudar a alojar esos widgets
+
+# from tkinter import *
+#
+# window = Tk()
+#
+# window.geometry('800x800')
+# window.title('El Dani')
+#
+# icono = PhotoImage(file='Icono.svg')
+# window.iconphoto(True, icono)
+# window.config(background='#c1a1d1')
+#
+# window.mainloop()
