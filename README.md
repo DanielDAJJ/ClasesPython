@@ -749,6 +749,60 @@ hilo.join()
 
 Un hilo demonio (`daemon=True`) se ejecuta en segundo plano y no mantiene vivo el proceso por sí solo. Es apropiado para tareas auxiliares que pueden detenerse cuando termina el programa; para trabajo que debe finalizarse de manera controlada, espera al hilo con `join()`.
 
+## 41. Multiprocesamiento
+
+El módulo `multiprocessing` permite ejecutar procesos independientes y aprovechar varios núcleos del CPU para realizar trabajo en paralelo. A diferencia de los hilos, los procesos tienen su propio espacio de memoria.
+
+`Process` crea cada proceso, `start()` lo inicia y `join()` espera a que termine. En Windows, coloca el código que inicia procesos dentro de `if __name__ == '__main__':` para evitar que se creen procesos repetidamente al importar el módulo.
+
+```python
+from multiprocessing import Process, cpu_count
+import time
+
+def contar(limite):
+    contador = 0
+    while contador < limite:
+        contador += 1
+
+def main():
+    inicio = time.perf_counter()
+    procesos = [
+        Process(target=contar, args=(25_000_000,))
+        for _ in range(4)
+    ]
+
+    for proceso in procesos:
+        proceso.start()
+    for proceso in procesos:
+        proceso.join()
+
+    print(f'Tiempo: {time.perf_counter() - inicio:.2f} segundos')
+    print(f'Nucleos disponibles: {cpu_count()}')
+
+if __name__ == '__main__':
+    main()
+```
+
+El ejemplo original usa una cantidad grande de iteraciones para comparar el tiempo de ejecución. Reduce ese valor al experimentar para que las pruebas terminen más rápido.
+
+## 42. Interfaces gráficas con `tkinter`
+
+`tkinter` es el módulo de Python para crear interfaces gráficas. Una ventana es un contenedor para widgets, que son elementos como botones, etiquetas y campos de texto. `mainloop()` mantiene la ventana abierta y procesa las interacciones.
+
+```python
+import tkinter as tk
+
+ventana = tk.Tk()
+ventana.geometry('800x800')
+ventana.title('Mi primera ventana')
+ventana.configure(background='#c1a1d1')
+
+tk.Label(ventana, text='Hola, Python').pack()
+ventana.mainloop()
+```
+
+El ejemplo de `main.py` también configura un icono con `PhotoImage`. Para usarlo, proporciona la ruta a un archivo de imagen compatible que exista en el proyecto; verifica el formato de imagen admitido por la versión de `tkinter` instalada.
+
 ## Conclusión
 
-Este archivo funciona como una guía introductoria a Python, desde variables y estructuras de datos hasta funciones, archivos, módulos, juegos de práctica, programación orientada a objetos, herramientas funcionales, comprensiones, manejo del tiempo e hilos. La mayoría de los ejemplos de `main.py` están comentados y sirven como referencia para practicar cada concepto.
+Este archivo funciona como una guía introductoria a Python, desde variables y estructuras de datos hasta funciones, archivos, módulos, juegos de práctica, programación orientada a objetos, herramientas funcionales, comprensiones, manejo del tiempo, hilos, multiprocesamiento e interfaces gráficas. La mayoría de los ejemplos de `main.py` están comentados y sirven como referencia para practicar cada concepto.
